@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM docker.io/library/golang:1.26.10-alpine AS builder
+FROM docker.io/library/golang:1.27.5-alpine AS builder
 
 # 国内自托管构建默认使用 goproxy.cn；GitHub 托管 runner 通过 build-args 传入官方代理。
 ARG GOPROXY=https://goproxy.cn,direct
@@ -18,7 +18,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/litegrid-server ./cmd/server && \
     CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/litegrid-migrate ./cmd/migrate
 
-FROM docker.io/library/alpine:3.24
+FROM docker.io/library/alpine:3.25
 
 # 优先使用指定镜像源，失败时回退官方源，避免单源故障阻断构建。
 ARG APK_MIRROR=dl-cdn.alpinelinux.org
